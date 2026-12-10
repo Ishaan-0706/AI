@@ -18,4 +18,15 @@ impl Tokenizer {
             .map(|word| self.add_word(word))
             .collect()
     }
+    pub fn decode(&self , ids : &[usize]) -> Option<String> {
+        let mut words = Vec::new();
+        for &id in ids {
+            let word = self.vocabulary
+                       .iter()
+                       .find(|&(_, &v)| v == id)
+                       .map(|(k, _)| k.clone())?;
+                       words.push(word);
+        }
+        Some(words.join(" "))
+    }
 }
